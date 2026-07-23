@@ -26,12 +26,9 @@ Then visit `http://localhost:8000`.
 
 A workflow at `.github/workflows/deploy-pages.yml` deploys this folder to GitHub
 Pages on every push to `main` (or the current feature branch) that touches
-`budget-tracker/`.
-
-One-time setup required in the repo: go to **Settings → Pages** and set
-**Source** to **GitHub Actions**. After that, pushes trigger a deploy
-automatically and the app is served at
-`https://<owner>.github.io/<repo>/` (or the workflow's reported Pages URL).
+`budget-tracker/`. Pages is enabled with **Source: GitHub Actions**, so pushes
+deploy automatically to `https://<owner>.github.io/<repo>/` (or the workflow's
+reported Pages URL).
 
 Once deployed, visitors can install it as an app via the browser's
 "Install app" / "Add to Home Screen" option.
