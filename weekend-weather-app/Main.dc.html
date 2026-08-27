@@ -1,0 +1,310 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito+Sans:wght@400;600;700;800&display=swap">
+  <script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    a { color: oklch(0.55 0.13 245); }
+    a:hover { color: oklch(0.42 0.13 245); }
+  </style>
+</helmet>
+
+<div style="min-height:100%; background:oklch(0.97 0.014 75); font-family:'Nunito Sans', system-ui, sans-serif; color:oklch(0.27 0.03 260); padding:64px 64px 96px;">
+
+  <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:24px; margin-bottom:48px;">
+    <div style="display:flex; flex-direction:column; gap:12px;">
+      <span style="font-size:13px; font-weight:700; letter-spacing:0.12em; text-transform:uppercase; color:oklch(0.58 0.15 35);">6 cities &middot; one weekend</span>
+      <h1 style="margin:0; font-family:'Baloo 2', system-ui, sans-serif; font-weight:800; font-size:56px; line-height:1.05; color:oklch(0.24 0.03 260);">Weekend Forecast</h1>
+      <p style="margin:0; font-size:17px; color:oklch(0.48 0.02 260); max-width:560px;">Sky-high views for Saturday, Aug 29 &ndash; Sunday, Aug 30, 2026.</p>
+    </div>
+    <div onClick="{{toggleUnits}}" style="position:relative; width:88px; height:40px; border-radius:20px; background:oklch(0.93 0.01 260); padding:3px; cursor:pointer; display:flex; align-items:center; flex-shrink:0; margin-top:8px;">
+      <div style="position:absolute; top:3px; left:{{thumbLeft}}; width:41px; height:34px; border-radius:17px; background:oklch(0.26 0.03 260); transition:left 0.22s ease;"></div>
+      <div style="position:relative; width:41px; text-align:center; font-family:'Baloo 2', sans-serif; font-weight:700; font-size:14px; color:{{fColor}};">&deg;F</div>
+      <div style="position:relative; width:41px; text-align:center; font-family:'Baloo 2', sans-serif; font-weight:700; font-size:14px; color:{{cColor}};">&deg;C</div>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:32px;">
+
+    <!-- SAN FRANCISCO -->
+    <div style="background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 1px 3px oklch(0 0 0 / 0.06), 0 12px 28px oklch(0.3 0.02 260 / 0.10); display:flex; flex-direction:column;">
+      <div style="position:relative; height:224px; background:oklch(0.62 0.13 245); overflow:hidden;">
+        <svg viewBox="0 0 400 224" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" style="position:absolute; inset:0; display:block;">
+          <circle cx="330" cy="52" r="26" fill="oklch(0.85 0.05 245)" opacity="0.85"/>
+          <path d="M50,150 Q200,80 350,150" fill="none" stroke="oklch(0.40 0.12 245)" stroke-width="6" stroke-linecap="round"/>
+          <path d="M90,150 L90,60 M310,150 L310,60" stroke="oklch(0.40 0.12 245)" stroke-width="10"/>
+          <path d="M74,70 L106,70 M74,95 L106,95 M74,120 L106,120 M294,70 L326,70 M294,95 L326,95 M294,120 L326,120" stroke="oklch(0.85 0.05 245)" stroke-width="4"/>
+          <rect x="40" y="148" width="320" height="14" rx="4" fill="oklch(0.40 0.12 245)"/>
+          <path d="M120,150 L120,100 M160,150 L160,90 M200,150 L200,85 M240,150 L240,90 M280,150 L280,100" stroke="oklch(0.40 0.12 245)" stroke-width="3"/>
+          <ellipse cx="120" cy="185" rx="90" ry="26" fill="oklch(0.85 0.05 245)" opacity="0.9"/>
+          <ellipse cx="290" cy="196" rx="80" ry="24" fill="oklch(0.85 0.05 245)" opacity="0.75"/>
+          <path d="M0,214 Q50,204 100,214 T200,214 T300,214 T400,214 L400,224 L0,224 Z" fill="oklch(0.40 0.12 245)" opacity="0.5"/>
+        </svg>
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, oklch(0.30 0.08 245 / 0.55), transparent 55%);"></div>
+        <div style="position:absolute; top:16px; right:16px; width:44px; height:44px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; color:oklch(0.55 0.13 245);">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"/><path d="M8 2.5v1.6M8 12v0M2.5 8h1.6M13.5 8H12M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"/><path d="M9 19h9a3.6 3.6 0 0 0 .4-7.18 5 5 0 0 0-9.6-1.6A3.6 3.6 0 0 0 9 19z"/></svg>
+        </div>
+        <div style="position:absolute; left:20px; bottom:16px; display:flex; flex-direction:column; gap:2px;">
+          <span style="font-family:'Baloo 2', system-ui, sans-serif; font-weight:700; font-size:26px; color:#fff; line-height:1.1;">San Francisco</span>
+          <span style="font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:oklch(0.95 0.02 245 / 0.85);">California, USA</span>
+        </div>
+      </div>
+      <div style="display:flex; flex:1;">
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px; border-right:1px solid oklch(0.90 0.01 260);">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sat &middot; Aug 29</span>
+          <div style="color:oklch(0.55 0.13 245);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"/><path d="M8 2.5v1.6M8 12v0M2.5 8h1.6M13.5 8H12M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"/><path d="M9 19h9a3.6 3.6 0 0 0 .4-7.18 5 5 0 0 0-9.6-1.6A3.6 3.6 0 0 0 9 19z"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{sf.sat.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{sf.sat.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{sf.sat.cond}}</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px;">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sun &middot; Aug 30</span>
+          <div style="color:oklch(0.55 0.13 245);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{sf.sun.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{sf.sun.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{sf.sun.cond}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- LONDON -->
+    <div style="background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 1px 3px oklch(0 0 0 / 0.06), 0 12px 28px oklch(0.3 0.02 260 / 0.10); display:flex; flex-direction:column;">
+      <div style="position:relative; height:224px; background:oklch(0.62 0.13 165); overflow:hidden;">
+        <svg viewBox="0 0 400 224" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" style="position:absolute; inset:0; display:block;">
+          <ellipse cx="70" cy="60" rx="42" ry="20" fill="oklch(0.85 0.05 165)" opacity="0.9"/>
+          <ellipse cx="330" cy="45" rx="34" ry="16" fill="oklch(0.85 0.05 165)" opacity="0.8"/>
+          <rect x="176" y="70" width="48" height="120" fill="oklch(0.40 0.12 165)"/>
+          <path d="M176,70 L200,36 L224,70 Z" fill="oklch(0.40 0.12 165)"/>
+          <rect x="196" y="24" width="8" height="16" fill="oklch(0.40 0.12 165)"/>
+          <circle cx="200" cy="98" r="15" fill="oklch(0.85 0.05 165)"/>
+          <path d="M200,98 L200,88 M200,98 L208,101" stroke="oklch(0.40 0.12 165)" stroke-width="2.5" stroke-linecap="round"/>
+          <rect x="168" y="130" width="10" height="60" fill="oklch(0.40 0.12 165)"/>
+          <rect x="222" y="130" width="10" height="60" fill="oklch(0.40 0.12 165)"/>
+          <path d="M0,196 Q50,186 100,196 T200,196 T300,196 T400,196 L400,224 L0,224 Z" fill="oklch(0.40 0.12 165)" opacity="0.45"/>
+          <path d="M0,208 Q50,200 100,208 T200,208 T300,208 T400,208 L400,224 L0,224 Z" fill="oklch(0.85 0.05 165)" opacity="0.55"/>
+        </svg>
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, oklch(0.30 0.08 165 / 0.55), transparent 55%);"></div>
+        <div style="position:absolute; top:16px; right:16px; width:44px; height:44px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; color:oklch(0.50 0.11 165);">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.1 9.4 4 4 0 0 0 7 18z"/></svg>
+        </div>
+        <div style="position:absolute; left:20px; bottom:16px; display:flex; flex-direction:column; gap:2px;">
+          <span style="font-family:'Baloo 2', system-ui, sans-serif; font-weight:700; font-size:26px; color:#fff; line-height:1.1;">London</span>
+          <span style="font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:oklch(0.95 0.02 165 / 0.85);">United Kingdom</span>
+        </div>
+      </div>
+      <div style="display:flex; flex:1;">
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px; border-right:1px solid oklch(0.90 0.01 260);">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sat &middot; Aug 29</span>
+          <div style="color:oklch(0.50 0.11 165);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{london.sat.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{london.sat.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{london.sat.cond}}</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px;">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sun &middot; Aug 30</span>
+          <div style="color:oklch(0.50 0.11 165);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.1 9.4 4 4 0 0 0 7 18z"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{london.sun.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{london.sun.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{london.sun.cond}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TOKYO -->
+    <div style="background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 1px 3px oklch(0 0 0 / 0.06), 0 12px 28px oklch(0.3 0.02 260 / 0.10); display:flex; flex-direction:column;">
+      <div style="position:relative; height:224px; background:oklch(0.62 0.13 25); overflow:hidden;">
+        <svg viewBox="0 0 400 224" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" style="position:absolute; inset:0; display:block;">
+          <circle cx="70" cy="55" r="30" fill="oklch(0.85 0.05 25)" opacity="0.9"/>
+          <path d="M40,190 L160,70 L280,190 Z" fill="oklch(0.85 0.05 25)" opacity="0.75"/>
+          <path d="M150,92 L160,70 L170,92 L163,88 L157,88 Z" fill="#fff" opacity="0.9"/>
+          <path d="M230,190 L260,50 L290,190 Z" fill="oklch(0.40 0.12 25)"/>
+          <path d="M244,100 L276,100 M237,140 L283,140 M231,170 L289,170" stroke="oklch(0.85 0.05 25)" stroke-width="2.5"/>
+          <path d="M260,50 L260,26" stroke="oklch(0.40 0.12 25)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M0,206 Q50,198 100,206 T200,206 T300,206 T400,206 L400,224 L0,224 Z" fill="oklch(0.40 0.12 25)" opacity="0.35"/>
+        </svg>
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, oklch(0.30 0.10 25 / 0.55), transparent 55%);"></div>
+        <div style="position:absolute; top:16px; right:16px; width:44px; height:44px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; color:oklch(0.55 0.15 25);">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg>
+        </div>
+        <div style="position:absolute; left:20px; bottom:16px; display:flex; flex-direction:column; gap:2px;">
+          <span style="font-family:'Baloo 2', system-ui, sans-serif; font-weight:700; font-size:26px; color:#fff; line-height:1.1;">Tokyo</span>
+          <span style="font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:oklch(0.95 0.02 25 / 0.85);">Japan</span>
+        </div>
+      </div>
+      <div style="display:flex; flex:1;">
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px; border-right:1px solid oklch(0.90 0.01 260);">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sat &middot; Aug 29</span>
+          <div style="color:oklch(0.55 0.15 25);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{tokyo.sat.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{tokyo.sat.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{tokyo.sat.cond}}</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px;">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sun &middot; Aug 30</span>
+          <div style="color:oklch(0.55 0.15 25);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.4"/><path d="M8 2.5v1.6M8 12v0M2.5 8h1.6M13.5 8H12M12.2 3.8l-1.1 1.1M4.9 11.1l-1.1 1.1"/><path d="M9 19h9a3.6 3.6 0 0 0 .4-7.18 5 5 0 0 0-9.6-1.6A3.6 3.6 0 0 0 9 19z"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{tokyo.sun.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{tokyo.sun.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{tokyo.sun.cond}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- AUSTIN -->
+    <div style="background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 1px 3px oklch(0 0 0 / 0.06), 0 12px 28px oklch(0.3 0.02 260 / 0.10); display:flex; flex-direction:column;">
+      <div style="position:relative; height:224px; background:oklch(0.68 0.15 55); overflow:hidden;">
+        <svg viewBox="0 0 400 224" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" style="position:absolute; inset:0; display:block;">
+          <circle cx="330" cy="52" r="28" fill="oklch(0.88 0.06 55)" opacity="0.9"/>
+          <path d="M60,90 q9,-13 18,0 q9,-13 18,0" fill="none" stroke="oklch(0.40 0.13 55)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M110,70 q9,-13 18,0 q9,-13 18,0" fill="none" stroke="oklch(0.40 0.13 55)" stroke-width="3" stroke-linecap="round"/>
+          <path d="M150,100 q7,-10 14,0 q7,-10 14,0" fill="none" stroke="oklch(0.40 0.13 55)" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M20,190 L20,140 L45,140 L45,110 L70,110 L70,150 L100,150 L100,90 L130,90 L130,160 L160,160 L160,120 L195,120 L195,175 L225,175 L225,100 L255,100 L255,190 Z" fill="oklch(0.40 0.13 55)"/>
+          <path d="M0,190 L400,190 L400,224 L0,224 Z" fill="oklch(0.40 0.13 55)" opacity="0.9"/>
+        </svg>
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, oklch(0.32 0.10 55 / 0.55), transparent 55%);"></div>
+        <div style="position:absolute; top:16px; right:16px; width:44px; height:44px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; color:oklch(0.55 0.16 55);">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg>
+        </div>
+        <div style="position:absolute; left:20px; bottom:16px; display:flex; flex-direction:column; gap:2px;">
+          <span style="font-family:'Baloo 2', system-ui, sans-serif; font-weight:700; font-size:26px; color:#fff; line-height:1.1;">Austin</span>
+          <span style="font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:oklch(0.96 0.03 55 / 0.85);">Texas, USA</span>
+        </div>
+      </div>
+      <div style="display:flex; flex:1;">
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px; border-right:1px solid oklch(0.90 0.01 260);">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sat &middot; Aug 29</span>
+          <div style="color:oklch(0.58 0.16 55);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{austin.sat.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{austin.sat.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{austin.sat.cond}}</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px;">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sun &middot; Aug 30</span>
+          <div style="color:oklch(0.58 0.16 55);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{austin.sun.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{austin.sun.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{austin.sun.cond}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOUSTON -->
+    <div style="background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 1px 3px oklch(0 0 0 / 0.06), 0 12px 28px oklch(0.3 0.02 260 / 0.10); display:flex; flex-direction:column;">
+      <div style="position:relative; height:224px; background:oklch(0.55 0.14 300); overflow:hidden;">
+        <svg viewBox="0 0 400 224" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" style="position:absolute; inset:0; display:block;">
+          <circle cx="60" cy="45" r="2.5" fill="oklch(0.90 0.05 300)"/>
+          <circle cx="110" cy="70" r="2" fill="oklch(0.90 0.05 300)"/>
+          <circle cx="320" cy="40" r="2.5" fill="oklch(0.90 0.05 300)"/>
+          <circle cx="350" cy="90" r="2" fill="oklch(0.90 0.05 300)"/>
+          <circle cx="90" cy="110" r="1.8" fill="oklch(0.90 0.05 300)"/>
+          <circle cx="300" cy="130" r="1.8" fill="oklch(0.90 0.05 300)"/>
+          <g transform="rotate(-10 200 110)">
+            <path d="M200,30 C222,55 222,110 222,140 L178,140 C178,110 178,55 200,30 Z" fill="oklch(0.40 0.12 300)"/>
+            <circle cx="200" cy="80" r="12" fill="oklch(0.88 0.05 300)"/>
+            <path d="M178,120 L158,150 L178,145 Z" fill="oklch(0.40 0.12 300)"/>
+            <path d="M222,120 L242,150 L222,145 Z" fill="oklch(0.40 0.12 300)"/>
+            <path d="M188,140 L212,140 L204,168 L196,168 Z" fill="oklch(0.85 0.06 40)"/>
+          </g>
+          <path d="M0,196 Q50,188 100,196 T200,196 T300,196 T400,196 L400,224 L0,224 Z" fill="oklch(0.40 0.12 300)" opacity="0.4"/>
+        </svg>
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, oklch(0.25 0.10 300 / 0.55), transparent 55%);"></div>
+        <div style="position:absolute; top:16px; right:16px; width:44px; height:44px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; color:oklch(0.55 0.13 300);">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h10.5a3.8 3.8 0 0 0 .4-7.58A5.3 5.3 0 0 0 6.6 5.4 3.8 3.8 0 0 0 6 14z"/><path d="M13 14l-3 5h3l-2 4" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <div style="position:absolute; left:20px; bottom:16px; display:flex; flex-direction:column; gap:2px;">
+          <span style="font-family:'Baloo 2', system-ui, sans-serif; font-weight:700; font-size:26px; color:#fff; line-height:1.1;">Houston</span>
+          <span style="font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:oklch(0.95 0.03 300 / 0.85);">Texas, USA</span>
+        </div>
+      </div>
+      <div style="display:flex; flex:1;">
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px; border-right:1px solid oklch(0.90 0.01 260);">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sat &middot; Aug 29</span>
+          <div style="color:oklch(0.50 0.02 260);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 18h10a4 4 0 0 0 .5-7.97A5.5 5.5 0 0 0 7.1 9.4 4 4 0 0 0 7 18z"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{houston.sat.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{houston.sat.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{houston.sat.cond}}</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px;">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sun &middot; Aug 30</span>
+          <div style="color:oklch(0.55 0.13 300);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14h10.5a3.8 3.8 0 0 0 .4-7.58A5.3 5.3 0 0 0 6.6 5.4 3.8 3.8 0 0 0 6 14z"/><path d="M13 14l-3 5h3l-2 4" fill="currentColor" stroke="none"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{houston.sun.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{houston.sun.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{houston.sun.cond}}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ISTANBUL -->
+    <div style="background:#fff; border-radius:28px; overflow:hidden; box-shadow:0 1px 3px oklch(0 0 0 / 0.06), 0 12px 28px oklch(0.3 0.02 260 / 0.10); display:flex; flex-direction:column;">
+      <div style="position:relative; height:224px; background:oklch(0.66 0.12 95); overflow:hidden;">
+        <svg viewBox="0 0 400 224" width="100%" height="100%" preserveAspectRatio="xMidYMax slice" style="position:absolute; inset:0; display:block;">
+          <path d="M330,50 a16,16 0 1 0 0.5,0.9 a13,13 0 1 1 -0.5,-0.9 Z" fill="oklch(0.90 0.04 95)" opacity="0.9"/>
+          <rect x="130" y="70" width="10" height="120" fill="oklch(0.42 0.11 95)"/>
+          <path d="M130,70 L135,50 L140,70 Z" fill="oklch(0.42 0.11 95)"/>
+          <rect x="320" y="70" width="10" height="120" fill="oklch(0.42 0.11 95)"/>
+          <path d="M320,70 L325,50 L330,70 Z" fill="oklch(0.42 0.11 95)"/>
+          <path d="M165,190 L165,140 A65,55 0 0 1 295,140 L295,190 Z" fill="oklch(0.42 0.11 95)"/>
+          <path d="M210,140 A20,20 0 0 1 250,140 Z" fill="oklch(0.90 0.04 95)" opacity="0.8"/>
+          <path d="M0,200 Q50,192 100,200 T200,200 T300,200 T400,200 L400,224 L0,224 Z" fill="oklch(0.42 0.11 95)" opacity="0.35"/>
+          <path d="M0,212 Q50,206 100,212 T200,212 T300,212 T400,212 L400,224 L0,224 Z" fill="oklch(0.90 0.04 95)" opacity="0.6"/>
+        </svg>
+        <div style="position:absolute; inset:0; background:linear-gradient(to top, oklch(0.32 0.08 95 / 0.55), transparent 55%);"></div>
+        <div style="position:absolute; top:16px; right:16px; width:44px; height:44px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; color:oklch(0.52 0.13 95);">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg>
+        </div>
+        <div style="position:absolute; left:20px; bottom:16px; display:flex; flex-direction:column; gap:2px;">
+          <span style="font-family:'Baloo 2', system-ui, sans-serif; font-weight:700; font-size:26px; color:#fff; line-height:1.1;">Istanbul</span>
+          <span style="font-size:13px; font-weight:600; letter-spacing:0.04em; text-transform:uppercase; color:oklch(0.96 0.03 95 / 0.85);">T&uuml;rkiye</span>
+        </div>
+      </div>
+      <div style="display:flex; flex:1;">
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px; border-right:1px solid oklch(0.90 0.01 260);">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sat &middot; Aug 29</span>
+          <div style="color:oklch(0.52 0.13 95);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{istanbul.sat.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{istanbul.sat.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{istanbul.sat.cond}}</span>
+        </div>
+        <div style="flex:1; display:flex; flex-direction:column; align-items:center; gap:8px; padding:20px 12px;">
+          <span style="font-size:13px; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; color:oklch(0.48 0.02 260);">Sun &middot; Aug 30</span>
+          <div style="color:oklch(0.52 0.13 95);"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="5"/><path d="M12 1v3M12 20v3M23 12h-3M4 12H1M19.8 4.2l-2.1 2.1M6.3 17.7l-2.1 2.1M19.8 19.8l-2.1-2.1M6.3 6.3L4.2 4.2"/></svg></div>
+          <div style="display:flex; align-items:baseline; gap:6px;"><span style="font-family:'Baloo 2', sans-serif; font-weight:700; font-size:24px; color:oklch(0.27 0.03 260);">{{istanbul.sun.hi}}</span><span style="font-size:15px; font-weight:600; color:oklch(0.55 0.02 260);">{{istanbul.sun.lo}}</span></div>
+          <span style="font-size:13px; color:oklch(0.48 0.02 260); text-align:center;">{{istanbul.sun.cond}}</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <p style="margin:32px 0 0; font-size:13px; color:oklch(0.60 0.015 260); text-align:center;">Forecasts shown are illustrative sample data for this preview, not a live feed.</p>
+
+</div>
+</x-dc>
+<script data-dc-script>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { units: 'F' };
+    this.toggleUnits = this.toggleUnits.bind(this);
+  }
+  toggleUnits() {
+    this.setState({ units: this.state.units === 'F' ? 'C' : 'F' });
+  }
+  renderVals() {
+    const units = this.state.units;
+    const toC = (f) => Math.round((f - 32) * 5 / 9);
+    const fmt = (f) => (units === 'F' ? f + '°F' : toC(f) + '°C');
+    const day = (hiF, loF, cond) => ({ hi: fmt(hiF), lo: fmt(loF), cond: cond });
+    const isF = units === 'F';
+    return {
+      toggleUnits: this.toggleUnits,
+      thumbLeft: isF ? '3px' : '44px',
+      fColor: isF ? '#ffffff' : 'oklch(0.55 0.02 260)',
+      cColor: isF ? 'oklch(0.55 0.02 260)' : '#ffffff',
+      sf: { sat: day(68, 56, 'Partly Cloudy'), sun: day(70, 57, 'Sunny') },
+      london: { sat: day(72, 58, 'Sunny'), sun: day(67, 55, 'Cloudy') },
+      tokyo: { sat: day(89, 78, 'Hot & Humid'), sun: day(88, 77, 'Partly Cloudy') },
+      austin: { sat: day(98, 76, 'Sunny & Hot'), sun: day(99, 77, 'Sunny & Hot') },
+      houston: { sat: day(94, 78, 'Humid'), sun: day(91, 76, 'Thunderstorms') },
+      istanbul: { sat: day(84, 70, 'Sunny'), sun: day(85, 71, 'Sunny') }
+    };
+  }
+}
+</script>
+</body>
+</html>
