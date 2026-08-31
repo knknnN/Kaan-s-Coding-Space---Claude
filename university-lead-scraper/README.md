@@ -13,7 +13,22 @@ pip install -r requirements.txt
 playwright install chromium   # one-time, needed for JS-rendered pages
 ```
 
-## Usage
+## Usage — web UI (recommended)
+
+```bash
+python app.py
+```
+
+Then open **http://127.0.0.1:5000** in your browser. Type a university
+name, tweak options if you want, click **Start Scrape**, and watch progress
+live. When it finishes, click **Download Excel** to get the `.xlsx`.
+
+Everything runs on your own machine — the server exists only for as long
+as `python app.py` is running (stop it any time with `Ctrl+C`), and no data
+leaves your computer except the requests it makes to the university site
+you point it at. Job results are also saved to `jobs_output/` on disk.
+
+## Usage — CLI
 
 ```bash
 python scraper.py "Dokuz Eylül Üniversitesi"

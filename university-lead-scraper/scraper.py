@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Turkish University Lead Scraper
-================================
+Turkish University Lead Scraper (CLI)
+======================================
 Collects B2B contact leads (deans, department heads, library directors,
 rector's office, and academic staff) from a Turkish university's public
 website and exports them to an Excel workbook.
@@ -9,31 +9,22 @@ website and exports them to an Excel workbook.
 Usage:
     python scraper.py "Dokuz Eylul Universitesi"
     python scraper.py "Ege Universitesi" --priority-only --delay 3
+
+For a browser-based UI instead of the command line, run `python app.py`
+and open http://127.0.0.1:5000 (see README.md).
 """
 from __future__ import annotations
 
 import argparse
 import sys
-from pathlib import Path
 
 from rich.console import Console
 from rich.progress import Progress, SpinnerColumn, TextColumn, BarColumn, TimeElapsedColumn
 from rich.table import Table
 
-from lib.config import Config
-from lib.fetcher import Fetcher
-from lib.search import find_official_site
-from lib.crawler import Crawler
-from lib.exporter import export_to_excel
+from lib.run import run_scrape, ScrapeError
 
 console = Console()
-
-
-def slugify(name: str) -> str:
-    import re
-    import unicodedata
-    normalized = unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode()
-    return re.sub(r"[^a-zA-Z0-9]+", "_", normalized).strip("_").lower()
 
 
 def parse_args():
@@ -55,32 +46,10 @@ def parse_args():
 
 def main():
     args = parse_args()
-    config = Config(args.config)
-
     verbose_log = (lambda msg: console.log(msg)) if args.verbose else (lambda msg: None)
 
     console.rule(f"[bold cyan]University Lead Scraper[/] — {args.university}")
 
-    with console.status("[bold green]Resolving official website..."):
-        homepage = find_official_site(args.university, log=verbose_log)
-
-    if not homepage:
-        console.print(
-            f"[bold red]Could not resolve an official website for[/] '{args.university}'. "
-            "Try passing a known name (e.g. the Turkish official name) or add it to "
-            "config.yaml under a custom override."
-        )
-        sys.exit(1)
-
-    console.print(f"[green]Found official site:[/] {homepage}")
-
-    fetcher = Fetcher(delay=args.delay, force=args.force, proxy=args.proxy, logger=verbose_log)
-    crawler = Crawler(
-        fetcher=fetcher, config=config, university=args.university,
-        max_pages=args.max_pages, priority_only=args.priority_only, logger=verbose_log,
-    )
-
-    all_contacts = []
     try:
         with Progress(
             SpinnerColumn(), TextColumn("[progress.description]{task.description}"),
@@ -92,40 +61,29 @@ def main():
             def on_page_done(url, status):
                 progress.update(task, advance=1, description=f"[cyan]Visited[/] {url[:70]}")
 
-            all_contacts = crawler.crawl(homepage, on_page_done=on_page_done)
-    finally:
-        fetcher.close()
+            result = run_scrape(
+                university=args.university, output=args.output, proxy=args.proxy,
+                force=args.force, priority_only=args.priority_only, delay=args.delay,
+                max_pages=args.max_pages, config_path=args.config,
+                log=verbose_log, on_page_done=on_page_done,
+            )
+    except ScrapeError as e:
+        console.print(f"[bold red]{e}[/]")
+        sys.exit(1)
 
-    priority = [c for c in all_contacts if c.is_priority()]
-    staff = [c for c in all_contacts if not c.is_priority()]
-
-    output_path = args.output or f"{slugify(args.university)}_leads.xlsx"
-    export_to_excel(
-        university=args.university,
-        priority_contacts=priority,
-        staff_contacts=staff,
-        pages_visited=len(crawler.visited),
-        errors=len(crawler.errors),
-        output_path=output_path,
-    )
-
-    if crawler.errors:
-        error_log_path = Path(output_path).with_suffix(".errors.log")
-        with open(error_log_path, "w", encoding="utf-8") as f:
-            for url, reason in crawler.errors:
-                f.write(f"{url}\t{reason}\n")
-        console.print(f"[yellow]Failed URLs logged to:[/] {error_log_path}")
+    if result.error_log_path:
+        console.print(f"[yellow]Failed URLs logged to:[/] {result.error_log_path}")
 
     table = Table(title="Scrape Summary")
     table.add_column("Metric")
     table.add_column("Value", justify="right")
-    table.add_row("Pages visited", str(len(crawler.visited)))
-    table.add_row("Priority contacts", str(len(priority)))
-    table.add_row("Academic staff contacts", str(len(staff)))
-    table.add_row("Total contacts", str(len(all_contacts)))
-    table.add_row("Errors", str(len(crawler.errors)))
+    table.add_row("Pages visited", str(result.pages_visited))
+    table.add_row("Priority contacts", str(result.priority_count))
+    table.add_row("Academic staff contacts", str(result.staff_count))
+    table.add_row("Total contacts", str(result.total_count))
+    table.add_row("Errors", str(len(result.errors)))
     console.print(table)
-    console.print(f"[bold green]Saved:[/] {output_path}")
+    console.print(f"[bold green]Saved:[/] {result.output_path}")
 
 
 if __name__ == "__main__":
