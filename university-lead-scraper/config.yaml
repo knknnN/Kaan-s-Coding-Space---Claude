@@ -1,0 +1,78 @@
+# Keyword configuration for the university lead scraper.
+# Add custom per-university overrides under `university_overrides` using the
+# exact name you'd pass on the command line as the key.
+
+# Path keywords used to score links discovered while crawling a university
+# site. Higher score = more likely to contain lead data; pages are visited
+# in descending score order and anything scoring 0 is skipped.
+keywords:
+  tr:
+    high:
+      - iletişim
+      - akademik kadro
+      - öğretim üyeleri
+      - öğretim elemanları
+      - personel
+      - bölüm başkanı
+      - dekan
+      - dekanlık
+      - rektörlük
+      - rektör
+      - kütüphane
+      - fakülte
+      - bölüm
+    medium:
+      - anabilim dalı
+      - kadromuz
+      - hakkımızda
+  en:
+    high:
+      - contact
+      - faculty
+      - staff
+      - academic staff
+      - directory
+      - library
+    medium:
+      - departments
+      - about
+      - people
+
+# Path/keyword blocklist - pages containing these are skipped even if they
+# also match a keyword above (news/events/student-life noise).
+skip_keywords:
+  - haber
+  - etkinlik
+  - duyuru
+  - news
+  - event
+  - blog
+  - "öğrenci kulüb"
+  - kulüp
+  - spor
+  - galeri
+  - gallery
+
+# Turkish academic title patterns used to detect a person's title in text.
+titles:
+  - "Prof. Dr."
+  - "Doç. Dr."
+  - "Dr. Öğr. Üyesi"
+  - "Öğr. Gör. Dr."
+  - "Öğr. Gör."
+  - "Arş. Gör. Dr."
+  - "Arş. Gör."
+  - "Okutman"
+  - "Uzman"
+
+# Roles considered "priority" and their detection keywords.
+priority_roles:
+  Rektör: ["rektör", "rector"]
+  Rektör Yardımcısı: ["rektör yardımcısı", "vice rector"]
+  Dekan: ["dekan", "dean"]
+  Dekan Yardımcısı: ["dekan yardımcısı", "vice dean"]
+  "Bölüm Başkanı": ["bölüm başkanı", "department head", "head of department"]
+  "Kütüphane Müdürü": ["kütüphane müdürü", "library director", "director of library"]
+
+# Per-university overrides, e.g. extra seed URLs or extra keywords.
+university_overrides: {}
