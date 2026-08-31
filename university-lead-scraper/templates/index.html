@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>University Lead Scraper</title>
+<style>
+  :root { color-scheme: light dark; }
+  body {
+    font-family: -apple-system, Segoe UI, Roboto, sans-serif;
+    max-width: 760px; margin: 40px auto; padding: 0 20px;
+    background: #0f1420; color: #e6e9f0;
+  }
+  h1 { font-size: 1.4rem; margin-bottom: 4px; }
+  p.sub { color: #9aa3b8; margin-top: 0; }
+  form { background: #171d2e; border: 1px solid #2a3350; border-radius: 10px; padding: 20px; }
+  label { display: block; margin: 14px 0 4px; font-size: 0.85rem; color: #b7bfd6; }
+  input[type=text], input[type=number] {
+    width: 100%; box-sizing: border-box; padding: 8px 10px; border-radius: 6px;
+    border: 1px solid #354066; background: #0f1420; color: #e6e9f0; font-size: 0.95rem;
+  }
+  .row { display: flex; gap: 16px; }
+  .row > div { flex: 1; }
+  .checkbox-row { display: flex; align-items: center; gap: 8px; margin-top: 14px; }
+  .checkbox-row input { width: auto; }
+  button {
+    margin-top: 20px; width: 100%; padding: 10px; border: none; border-radius: 6px;
+    background: #4c6ef5; color: white; font-size: 1rem; cursor: pointer;
+  }
+  button:disabled { background: #384169; cursor: not-allowed; }
+  #status { margin-top: 24px; }
+  #logbox {
+    background: #0a0e18; border: 1px solid #2a3350; border-radius: 8px; padding: 10px;
+    height: 220px; overflow-y: auto; font-family: monospace; font-size: 0.78rem;
+    white-space: pre-wrap; color: #8ea0c9;
+  }
+  .metrics { display: flex; gap: 12px; flex-wrap: wrap; margin: 14px 0; }
+  .metric { background: #171d2e; border: 1px solid #2a3350; border-radius: 8px; padding: 10px 14px; }
+  .metric .n { font-size: 1.3rem; font-weight: 600; }
+  .metric .l { font-size: 0.75rem; color: #9aa3b8; }
+  #download { display: none; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 10px; font-size: 0.75rem; }
+  .badge.running { background: #4c6ef5; }
+  .badge.done { background: #2f9e44; }
+  .badge.error { background: #e03131; }
+  .note { font-size: 0.8rem; color: #8ea0c9; margin-top: 24px; }
+</style>
+</head>
+<body>
+  <h1>Turkish University Lead Scraper</h1>
+  <p class="sub">Runs entirely on your machine — nothing leaves this computer except requests to the university site you scrape.</p>
+
+  <form id="scrape-form">
+    <label for="university">University name</label>
+    <input type="text" id="university" placeholder="Dokuz Eylül Üniversitesi" required>
+
+    <div class="row">
+      <div>
+        <label for="delay">Delay between requests (s)</label>
+        <input type="number" id="delay" value="2" min="0.5" step="0.5">
+      </div>
+      <div>
+        <label for="max_pages">Max pages to crawl</label>
+        <input type="number" id="max_pages" value="40" min="1" step="1">
+      </div>
+    </div>
+
+    <label for="proxy">Proxy URL (optional)</label>
+    <input type="text" id="proxy" placeholder="http://user:pass@host:port">
+
+    <div class="checkbox-row">
+      <input type="checkbox" id="priority_only">
+      <label for="priority_only" style="margin:0;">Priority contacts only (faster)</label>
+    </div>
+    <div class="checkbox-row">
+      <input type="checkbox" id="force">
+      <label for="force" style="margin:0;">Bypass robots.txt (--force)</label>
+    </div>
+
+    <button id="submit-btn" type="submit">Start Scrape</button>
+  </form>
+
+  <div id="status" style="display:none;">
+    <p><span id="status-badge" class="badge running">running</span> <span id="status-text"></span></p>
+    <div class="metrics">
+      <div class="metric"><div class="n" id="m-pages">0</div><div class="l">Pages visited</div></div>
+      <div class="metric"><div class="n" id="m-priority">0</div><div class="l">Priority contacts</div></div>
+      <div class="metric"><div class="n" id="m-staff">0</div><div class="l">Academic staff</div></div>
+      <div class="metric"><div class="n" id="m-total">0</div><div class="l">Total contacts</div></div>
+    </div>
+    <div id="logbox"></div>
+    <a id="download" href="#"><button type="button">Download Excel (.xlsx)</button></a>
+  </div>
+
+  <p class="note">Tip: keep the browser tab open while a scrape runs. Results also save to <code>jobs_output/</code> on disk even if you close the tab.</p>
+
+<script>
+const form = document.getElementById('scrape-form');
+const submitBtn = document.getElementById('submit-btn');
+const statusDiv = document.getElementById('status');
+const statusBadge = document.getElementById('status-badge');
+const statusText = document.getElementById('status-text');
+const logbox = document.getElementById('logbox');
+const downloadLink = document.getElementById('download');
+let poller = null;
+
+form.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  submitBtn.disabled = true;
+  downloadLink.style.display = 'none';
+  statusDiv.style.display = 'block';
+  statusBadge.className = 'badge running';
+  statusBadge.textContent = 'running';
+  logbox.textContent = '';
+
+  const payload = {
+    university: document.getElementById('university').value,
+    delay: parseFloat(document.getElementById('delay').value),
+    max_pages: parseInt(document.getElementById('max_pages').value, 10),
+    proxy: document.getElementById('proxy').value,
+    priority_only: document.getElementById('priority_only').checked,
+    force: document.getElementById('force').checked,
+  };
+
+  const resp = await fetch('/api/scrape', {
+    method: 'POST',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify(payload),
+  });
+  const data = await resp.json();
+  if (data.error) {
+    statusText.textContent = data.error;
+    statusBadge.className = 'badge error';
+    statusBadge.textContent = 'error';
+    submitBtn.disabled = false;
+    return;
+  }
+  poll(data.job_id);
+});
+
+function poll(jobId) {
+  if (poller) clearInterval(poller);
+  poller = setInterval(async () => {
+    const resp = await fetch(`/api/status/${jobId}`);
+    const job = await resp.json();
+    if (job.error && job.status !== 'error') {
+      return;
+    }
+    document.getElementById('m-pages').textContent = job.pages_visited || 0;
+    document.getElementById('m-priority').textContent = job.priority_count || 0;
+    document.getElementById('m-staff').textContent = job.staff_count || 0;
+    document.getElementById('m-total').textContent = job.total_count || 0;
+    logbox.textContent = (job.log || []).join('\n');
+    logbox.scrollTop = logbox.scrollHeight;
+
+    if (job.status === 'running') {
+      statusText.textContent = job.last_url ? `Visiting: ${job.last_url}` : 'Working...';
+    } else if (job.status === 'done') {
+      statusBadge.className = 'badge done';
+      statusBadge.textContent = 'done';
+      statusText.textContent = `Found ${job.total_count} contacts across ${job.pages_visited} pages.`;
+      downloadLink.href = `/api/download/${jobId}`;
+      downloadLink.style.display = 'inline-block';
+      submitBtn.disabled = false;
+      clearInterval(poller);
+    } else if (job.status === 'error') {
+      statusBadge.className = 'badge error';
+      statusBadge.textContent = 'error';
+      statusText.textContent = job.error || 'Unknown error';
+      submitBtn.disabled = false;
+      clearInterval(poller);
+    }
+  }, 1000);
+}
+</script>
+</body>
+</html>
